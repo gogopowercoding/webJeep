@@ -1,0 +1,225 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+class JeepController extends Controller
+{
+    public function index()
+    {
+        $packages = $this->getPackages();
+        return view('pages.jeep', compact('packages'));
+    }
+
+    public function show(string $slug)
+    {
+        $packages = $this->getPackages();
+        $package  = collect($packages)->firstWhere('slug', $slug);
+        if (!$package) abort(404);
+        return view('pages.detail', compact('package'));
+    }
+
+    private function getPackages(): array
+    {
+        return [
+            [
+                'slug'          => 'zona-favorit',
+                'name'          => 'ZONA FAVORIT',
+                'image'         => 'zona-favorit.webp',
+                'price'         => '1.000.000',
+                'duration'      => '9-10 Jam',
+                'persons'       => '4 orang',
+                'meeting_point' => 'Lokasi Penjemputan',
+                'start_time'    => '07.00 WIB',
+                'includes'      => ['Unit Jeep', 'Driver Wisata', 'BBM', 'Parkir'],
+                'destinations'  => ['Taman Langit', 'Candi Arjuna', 'Kawah Sikidang', 'Batu Ratapan Angin', 'Air Terjun Sikarim', 'Swiss Van Java', 'Telaga Menjer', 'Kebun Teh Panama'],
+                'addons'        => [],
+                'popular'       => true,
+                'itinerary'     => [
+                    ['time' => '07.00 – 08.00', 'activity' => 'Penjemputan & Pemberangkatan'],
+                    ['time' => '08.00 – 09.00', 'activity' => 'Taman Langit'],
+                    ['time' => '09.00 – 10.00', 'activity' => 'Candi Arjuna'],
+                    ['time' => '10.00 – 11.00', 'activity' => 'Batu Ratapan Angin'],
+                    ['time' => '11.00 – 12.00', 'activity' => 'Kawah Sikidang'],
+                    ['time' => '12.00 – 12.30', 'activity' => 'Air Terjun Sikarim'],
+                    ['time' => '12.30 – 13.30', 'activity' => 'Makan Siang (Optional)'],
+                    ['time' => '13.30 – 14.30', 'activity' => 'Swiss Van Java'],
+                    ['time' => '14.30 – 15.30', 'activity' => 'Telaga Menjer'],
+                    ['time' => '15.30 – 16.30', 'activity' => 'Kebun Teh Panama'],
+                    ['time' => '16.30',          'activity' => 'Kembali ke Titik Awal'],
+                ],
+            ],
+            [
+                'slug'          => 'zona-favorit-sunrise',
+                'name'          => 'ZONA FAVORIT SUNRISE',
+                'image'         => 'zona-favorit-sunrise.webp',
+                'price'         => '1.200.000',
+                'duration'      => '12-13 Jam',
+                'persons'       => '4 orang',
+                'meeting_point' => 'Lokasi Penjemputan',
+                'start_time'    => '03.00 WIB',
+                'includes'      => ['Unit Jeep', 'Driver Wisata', 'BBM', 'Parkir'],
+                'destinations'  => ['Sunrise (Bebas Pilih)', 'Candi Arjuna', 'Kawah Sikidang', 'Batu Ratapan Angin', 'Air Terjun Sikarim', 'Swiss Van Java', 'Telaga Menjer', 'Kebun Teh Panama'],
+                'addons'        => [],
+                'popular'       => true,
+                'itinerary'     => [
+                    ['time' => '03.00 – 04.00', 'activity' => 'Penjemputan & Pemberangkatan'],
+                    ['time' => '04.00 – 06.00', 'activity' => 'Sunrise (Bebas Pilih)'],
+                    ['time' => '06.00 – 07.00', 'activity' => 'Sarapan & Istirahat (Optional)'],
+                    ['time' => '07.00 – 08.00', 'activity' => 'Candi Arjuna'],
+                    ['time' => '08.00 – 09.00', 'activity' => 'Batu Ratapan Angin'],
+                    ['time' => '09.00 – 10.00', 'activity' => 'Kawah Sikidang'],
+                    ['time' => '10.00 – 10.30', 'activity' => 'Air Terjun Sikarim'],
+                    ['time' => '10.30 – 11.30', 'activity' => 'Makan Siang (Optional)'],
+                    ['time' => '11.30 – 12.30', 'activity' => 'Swiss Van Java'],
+                    ['time' => '12.30 – 13.30', 'activity' => 'Telaga Menjer'],
+                    ['time' => '13.30 – 14.30', 'activity' => 'Kebun Teh Panama'],
+                    ['time' => '15.00',          'activity' => 'Kembali ke Titik Awal'],
+                ],
+            ],
+            [
+                'slug'          => 'zona-fun-1',
+                'name'          => 'ZONA FUN 1',
+                'image'         => 'zona-fun-1.webp',
+                'price'         => '550.000',
+                'duration'      => '4-5 Jam',
+                'persons'       => '4 orang',
+                'meeting_point' => 'Lokasi Penjemputan',
+                'start_time'    => '07.00 WIB',
+                'includes'      => ['Unit Jeep', 'Driver Wisata', 'BBM', 'Parkir'],
+                'destinations'  => ['Tuk Bima Lukar', 'Candi Arjuna', 'Kawah Sikidang', 'Batu Ratapan Angin'],
+                'addons'        => [],
+                'popular'       => false,
+                'itinerary'     => [
+                    ['time' => '07.00 – 07.30', 'activity' => 'Penjemputan & Pemberangkatan'],
+                    ['time' => '07.30 – 08.30', 'activity' => 'Tuk Bima Lukar'],
+                    ['time' => '08.30 – 09.30', 'activity' => 'Candi Arjuna'],
+                    ['time' => '09.30 – 10.30', 'activity' => 'Kawah Sikidang'],
+                    ['time' => '10.30 – 11.30', 'activity' => 'Batu Ratapan Angin'],
+                    ['time' => '12.00',          'activity' => 'Kembali ke Titik Awal'],
+                ],
+            ],
+            [
+                'slug'          => 'zona-fun-1-sunrise',
+                'name'          => 'ZONA FUN 1 SUNRISE',
+                'image'         => 'zona-fun-1-sunrise.webp',
+                'price'         => '750.000',
+                'duration'      => '8-9 Jam',
+                'persons'       => '4 orang',
+                'meeting_point' => 'Lokasi Penjemputan',
+                'start_time'    => '03.00 WIB',
+                'includes'      => ['Unit Jeep', 'Driver Wisata', 'BBM', 'Parkir'],
+                'destinations'  => ['Sunrise Taman Langit', 'Tuk Bima Lukar', 'Candi Arjuna', 'Kawah Sikidang', 'Batu Ratapan Angin'],
+                'addons'        => ['+100K Sunrise Sikunir'],
+                'popular'       => false,
+                'itinerary'     => [
+                    ['time' => '03.00 – 04.00', 'activity' => 'Penjemputan & Pemberangkatan'],
+                    ['time' => '04.00 – 06.00', 'activity' => 'Sunrise Taman Langit'],
+                    ['time' => '06.00 – 07.00', 'activity' => 'Sarapan & Istirahat (Optional)'],
+                    ['time' => '07.00 – 08.00', 'activity' => 'Tuk Bima Lukar'],
+                    ['time' => '08.00 – 09.00', 'activity' => 'Candi Arjuna'],
+                    ['time' => '09.00 – 10.00', 'activity' => 'Kawah Sikidang'],
+                    ['time' => '10.00 – 11.00', 'activity' => 'Batu Ratapan Angin'],
+                    ['time' => '11.30',          'activity' => 'Kembali ke Titik Awal'],
+                ],
+            ],
+            [
+                'slug'          => 'zona-fun-2',
+                'name'          => 'ZONA FUN 2',
+                'image'         => 'zona-fun-2.webp',
+                'price'         => '850.000',
+                'duration'      => '5-6 Jam',
+                'persons'       => '4 orang',
+                'meeting_point' => 'Lokasi Penjemputan',
+                'start_time'    => '07.00 WIB',
+                'includes'      => ['Unit Jeep', 'Driver Wisata', 'BBM', 'Parkir'],
+                'destinations'  => ['Sumur Jalatunda', 'Telaga Dringo', 'Kawah Candradimuka', 'Tol Kahyangan', 'Pemandian Air Panas'],
+                'addons'        => [],
+                'popular'       => false,
+                'itinerary'     => [
+                    ['time' => '07.00 – 07.30', 'activity' => 'Penjemputan & Pemberangkatan'],
+                    ['time' => '07.30 – 08.30', 'activity' => 'Sumur Jalatunda'],
+                    ['time' => '08.30 – 09.30', 'activity' => 'Kawah Candradimuka'],
+                    ['time' => '09.30 – 10.30', 'activity' => 'Telaga Dringo'],
+                    ['time' => '10.30 – 11.30', 'activity' => 'Tol Kahyangan'],
+                    ['time' => '11.30 – 12.30', 'activity' => 'Makan Siang (Optional)'],
+                    ['time' => '12.30 – 13.30', 'activity' => 'Pemandian Air Panas'],
+                    ['time' => '13.30',          'activity' => 'Kembali ke Titik Awal'],
+                ],
+            ],
+            [
+                'slug'          => 'zona-fun-2-sunrise',
+                'name'          => 'ZONA FUN 2 SUNRISE',
+                'image'         => 'zona-fun-2-sunrise.webp',
+                'price'         => '1.000.000',
+                'duration'      => '9-10 Jam',
+                'persons'       => '4 orang',
+                'meeting_point' => 'Lokasi Penjemputan',
+                'start_time'    => '03.00 WIB',
+                'includes'      => ['Unit Jeep', 'Driver Wisata', 'BBM', 'Parkir'],
+                'destinations'  => ['Sunrise Bebas Pilih', 'Sumur Jalatunda', 'Telaga Dringo', 'Kawah Candradimuka', 'Tol Kahyangan', 'Pemandian Air Panas'],
+                'addons'        => [],
+                'popular'       => false,
+                'itinerary'     => [
+                    ['time' => '03.00 – 04.00', 'activity' => 'Penjemputan & Pemberangkatan'],
+                    ['time' => '04.00 – 06.00', 'activity' => 'Sunrise (Bebas Pilih)'],
+                    ['time' => '06.00 – 07.00', 'activity' => 'Sarapan & Istirahat (Optional)'],
+                    ['time' => '07.00 – 08.00', 'activity' => 'Sumur Jalatunda'],
+                    ['time' => '08.00 – 09.00', 'activity' => 'Kawah Candradimuka'],
+                    ['time' => '09.00 – 10.00', 'activity' => 'Telaga Dringo'],
+                    ['time' => '10.00 – 11.00', 'activity' => 'Tol Kahyangan'],
+                    ['time' => '11.00 – 12.00', 'activity' => 'Makan Siang (Optional)'],
+                    ['time' => '12.00 – 13.00', 'activity' => 'Pemandian Air Panas'],
+                    ['time' => '13.30',          'activity' => 'Kembali ke Titik Awal'],
+                ],
+            ],
+            [
+                'slug'          => 'zona-fun-3',
+                'name'          => 'ZONA FUN 3',
+                'image'         => 'zona-fun-3.webp',
+                'price'         => '700.000',
+                'duration'      => '4-5 Jam',
+                'persons'       => '4 orang',
+                'meeting_point' => 'Lokasi Penjemputan',
+                'start_time'    => '07.00 WIB',
+                'includes'      => ['Unit Jeep', 'Driver Wisata', 'BBM', 'Parkir'],
+                'destinations'  => ['Air Terjun Sikarim', 'Swiss Van Java', 'Telaga Menjer', 'Kebun Teh Panama'],
+                'addons'        => [],
+                'popular'       => false,
+                'itinerary'     => [
+                    ['time' => '07.00 – 07.30', 'activity' => 'Penjemputan & Pemberangkatan'],
+                    ['time' => '07.30 – 08.00', 'activity' => 'Air Terjun Sikarim'],
+                    ['time' => '08.00 – 09.00', 'activity' => 'Swiss Van Java'],
+                    ['time' => '09.00 – 10.00', 'activity' => 'Telaga Menjer'],
+                    ['time' => '10.00 – 11.00', 'activity' => 'Kebun Teh Panama'],
+                    ['time' => '11.30',          'activity' => 'Kembali ke Titik Awal'],
+                ],
+            ],
+            [
+                'slug'          => 'zona-fun-3-sunrise',
+                'name'          => 'ZONA FUN 3 SUNRISE',
+                'image'         => 'zona-fun-3-sunrise.webp',
+                'price'         => '900.000',
+                'duration'      => '8-9 Jam',
+                'persons'       => '4 orang',
+                'meeting_point' => 'Lokasi Penjemputan',
+                'start_time'    => '03.00 WIB',
+                'includes'      => ['Unit Jeep', 'Driver Wisata', 'BBM', 'Parkir'],
+                'destinations'  => ['Sunrise Taman Langit', 'Air Terjun Sikarim', 'Swiss Van Java', 'Telaga Menjer', 'Kebun Teh Panama'],
+                'addons'        => ['+100K Sunrise Sikunir'],
+                'popular'       => false,
+                'itinerary'     => [
+                    ['time' => '03.00 – 04.00', 'activity' => 'Penjemputan & Pemberangkatan'],
+                    ['time' => '04.00 – 06.00', 'activity' => 'Sunrise Taman Langit'],
+                    ['time' => '06.00 – 07.00', 'activity' => 'Sarapan & Istirahat (Optional)'],
+                    ['time' => '07.00 – 07.30', 'activity' => 'Air Terjun Sikarim'],
+                    ['time' => '07.30 – 08.30', 'activity' => 'Swiss Van Java'],
+                    ['time' => '08.30 – 09.30', 'activity' => 'Telaga Menjer'],
+                    ['time' => '09.30 – 10.30', 'activity' => 'Kebun Teh Panama'],
+                    ['time' => '11.00',          'activity' => 'Kembali ke Titik Awal'],
+                ],
+            ],
+        ];
+    }
+}

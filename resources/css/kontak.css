@@ -1,0 +1,141 @@
+.page-hero-bg {
+    background-image: url('');
+    background-size: cover;
+    background-position: center 75%;
+}
+
+.section-label{
+    color: var(--gold-light);margin-top: 100px;
+}
+
+/*  CONTACT SECTION  */
+.contact-section { padding: 80px 24px; background: var(--light-gray); }
+.contact-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 3fr; gap: 48px;
+}
+.contact-info h2 { font-size: 28px; color: var(--forest); margin-bottom: 12px; }
+.contact-info > p { font-size: 15px; color: #666; line-height: 1.8; margin-bottom: 32px; }
+
+.contact-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 20px; background: #fff;
+    border-radius: 16px; margin-bottom: 14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+.contact-item:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(26,58,42,0.1); }
+.contact-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--forest), var(--sage));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 18px; flex-shrink: 0;
+}
+.contact-item-text h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700; color: var(--forest); margin-bottom: 4px; }
+.contact-item-text p,
+.contact-item-text a { font-size: 14px; color: #666; text-decoration: none; line-height: 1.6; }
+.contact-item-text a:hover { color: var(--sage); }
+
+.wa-direct {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    background: #25d366; color: #fff;
+    padding: 16px 24px; border-radius: 16px;
+    text-decoration: none; font-weight: 700; font-size: 16px;
+    margin-top: 24px;
+    transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.wa-direct:hover { background: #1db954; transform: translateY(-3px); box-shadow: 0 10px 30px rgba(37,211,102,0.4); }
+.wa-direct i { font-size: 24px; }
+
+/*  Contact Item Link Style (untuk WhatsApp dan Telepon)  */
+.contact-item--link {
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.contact-item--link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(26, 58, 42, 0.12);
+}
+
+.contact-item--link h4 {
+    color: var(--forest);
+}
+
+.contact-item--link span {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/*  FORM CARD  */
+.contact-form {
+    background: #fff;
+    border-radius: 24px; padding: 40px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+}
+.contact-form h3 { font-size: 24px; color: var(--forest); margin-bottom: 8px; }
+.contact-form > p { font-size: 14px; color: #888; margin-bottom: 28px; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { margin-bottom: 20px; }
+.form-group.full { grid-column: span 2; }
+.form-group label {
+    display: block; font-size: 13px; font-weight: 600;
+    color: var(--text); margin-bottom: 8px; letter-spacing: 0.3px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%; padding: 12px 16px;
+    border: 2px solid #e8e8e8; border-radius: 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px;
+    color: var(--text); background: #fff;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    appearance: none; -webkit-appearance: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none; border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(74,124,89,0.12);
+}
+.form-group textarea { height: 120px; resize: vertical; }
+
+.form-submit {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    background: linear-gradient(135deg, var(--forest), var(--sage));
+    color: #fff; padding: 15px 32px; border-radius: 12px;
+    border: none; cursor: pointer; width: 100%;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700; font-size: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,58,42,0.3); }
+
+.form-note {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    text-align: center; font-size: 13px; color: #888; margin-top: 12px;
+}
+.form-note i { color: var(--sage); }
+
+/* Alert messages */
+.alert-success {
+    background: #d4edda; color: #155724;
+    padding: 14px; border-radius: 10px;
+    margin-bottom: 20px; font-size: 14px;
+}
+.alert-error {
+    background: #f8d7da; color: #721c24;
+    padding: 14px; border-radius: 10px;
+    margin-bottom: 20px; font-size: 14px;
+}
+
+/*  Responsive Kontak  */
+@media (max-width: 768px) {
+    .contact-inner { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: span 1; }
+}
